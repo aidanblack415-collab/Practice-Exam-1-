@@ -1,0 +1,892 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>USCP Hard Comprehensive Quiz (40)</title>
+  <style>
+    :root{
+      --bg:#0b1020; --card:#121a33; --muted:#9fb0d0; --text:#e8eeff;
+      --accent:#6aa6ff; --good:#3ddc97; --bad:#ff6b6b; --warn:#ffd166;
+      --border:rgba(255,255,255,.12);
+    }
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      background: radial-gradient(1200px 800px at 20% 0%, #17214a 0%, var(--bg) 55%);
+      color:var(--text);
+      line-height:1.35;
+    }
+    header{padding:22px 16px 10px;max-width:1050px;margin:0 auto}
+    h1{font-size:1.25rem;margin:0 0 6px 0;letter-spacing:.2px}
+    .sub{color:var(--muted);font-size:.95rem;margin:0}
+    .wrap{max-width:1050px;margin:0 auto;padding:10px 16px 28px}
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:14px;
+      margin:12px 0;
+      box-shadow:0 12px 40px rgba(0,0,0,.25);
+    }
+    .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+    .pill{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:8px 10px;border-radius:999px;border:1px solid var(--border);
+      background:rgba(0,0,0,.15);color:var(--muted);font-size:.9rem
+    }
+    .k{
+      font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+      color:#d7e2ff;background:rgba(255,255,255,.06);
+      border:1px solid var(--border);padding:2px 6px;border-radius:8px
+    }
+    .btn{
+      appearance:none;border:1px solid var(--border);background:rgba(0,0,0,.18);color:var(--text);
+      padding:10px 12px;border-radius:12px;cursor:pointer;font-weight:700;
+      transition:transform .04s ease, background .12s ease, border-color .12s ease;user-select:none
+    }
+    .btn:hover{background:rgba(106,166,255,.12);border-color:rgba(106,166,255,.35)}
+    .btn:active{transform:translateY(1px)}
+    .btn.primary{background:rgba(106,166,255,.18);border-color:rgba(106,166,255,.42)}
+    .btn.danger{background:rgba(255,107,107,.12);border-color:rgba(255,107,107,.35)}
+    .btn:disabled{opacity:.45;cursor:not-allowed}
+    .qhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px}
+    .qnum{color:var(--muted);font-weight:800;font-size:.95rem}
+    .qtext{margin:6px 0 10px;font-size:1.05rem}
+    .choices{display:grid;gap:8px}
+    label.choice{
+      display:flex;gap:10px;align-items:flex-start;padding:10px 10px;border-radius:12px;
+      border:1px solid var(--border);background:rgba(0,0,0,.12);cursor:pointer
+    }
+    label.choice:hover{border-color:rgba(106,166,255,.35);background:rgba(106,166,255,.08)}
+    input[type="radio"]{margin-top:2px;transform:scale(1.05);accent-color:var(--accent)}
+    .foot{
+      margin-top:10px;display:none;border-top:1px solid var(--border);padding-top:10px;
+      color:var(--muted);font-size:.95rem
+    }
+    .mark.good{color:var(--good);font-weight:900}
+    .mark.bad{color:var(--bad);font-weight:900}
+    .warn{color:var(--warn);font-weight:900}
+    .result{display:none;padding:12px;border-radius:12px;border:1px solid var(--border);background:rgba(0,0,0,.18)}
+    .score{font-size:1.2rem;font-weight:900;margin:0 0 6px 0}
+    .small{margin:0;color:var(--muted)}
+    .review{margin-top:12px;display:none}
+    .review .item{
+      padding:10px;border-radius:12px;border:1px solid var(--border);
+      background:rgba(0,0,0,.14);margin:8px 0
+    }
+    .review .item h3{margin:0 0 6px 0;font-size:1rem}
+    .review .item p{margin:4px 0;color:var(--muted)}
+    .hr{height:1px;background:var(--border);margin:10px 0}
+    .timer{font-weight:900}
+  </style>
+</head>
+<body>
+<header>
+  <h1>USCP Hard Comprehensive Quiz (40 Questions)</h1>
+  <p class="sub">
+    Hard scenarios across: jurisdiction/arrest authority, NCIC/WALES/NLETS, prelim investigations, lookouts/show-ups,
+    complaints/discipline/DRB, firearms admission 107.02, Board/Exec structure, ranks/insignia, and core forms/docs.
+  </p>
+</header>
+
+<div class="wrap">
+  <div class="card">
+    <div class="row">
+      <div class="pill">Mode: <span class="k" id="modeLabel">Sequential</span></div>
+      <div class="pill">Answered: <span class="k" id="answered">0</span> / <span class="k" id="total">40</span></div>
+      <div class="pill">Checked: <span class="k" id="checkedCount">0</span></div>
+      <div class="pill">Score: <span class="k" id="liveScore">—</span></div>
+      <div class="pill">Timer: <span class="k timer" id="timer">00:00</span></div>
+    </div>
+    <div class="row" style="margin-top:10px;">
+      <button class="btn" id="toggleModeBtn">Shuffle: Off</button>
+      <button class="btn" id="checkBtn">Check Answer</button>
+      <button class="btn primary" id="nextBtn">Next</button>
+      <button class="btn" id="prevBtn">Back</button>
+      <button class="btn" id="flagBtn">Flag</button>
+      <button class="btn danger" id="resetBtn">Reset</button>
+      <button class="btn" id="submitBtn">Submit Quiz</button>
+    </div>
+    <div class="hr"></div>
+    <p class="sub">
+      Study mode: you can “Check Answer” per-question or submit at the end for full review.
+      “Flag” marks questions you want to revisit.
+    </p>
+  </div>
+
+  <div class="card" id="questionCard"></div>
+
+  <div class="card result" id="resultCard">
+    <p class="score" id="finalScore"></p>
+    <p class="small" id="finalDetail"></p>
+    <p class="small" id="finalNote" style="margin-top:8px;"></p>
+  </div>
+
+  <div class="review" id="review"></div>
+</div>
+
+<script>
+// Hard quiz bank (40). Built ONLY from the notes you provided in chat.
+const RAW_QUESTIONS = [
+  {
+    q: "You’re assigned to a noncontiguous facility check and you travel through the Extended Jurisdiction Zone (EJZ). While moving between assignments, you see a person commit a misdemeanor in your presence on a street in the EJZ. Based on your notes, what is the best statement about arrest authority in the EJZ while in the performance of official duties?",
+    choices: [
+      "USCP cannot arrest in the EJZ because MPD is primary for patrol/911",
+      "USCP can arrest only for felonies in the EJZ and only with a warrant",
+      "USCP can arrest in the EJZ for a felony (in/out of presence), a probable-cause misdemeanor (in/out of presence), and a misdemeanor in presence while performing official duties",
+      "USCP can arrest in the EJZ only if the offense occurred inside a Capitol Building"
+    ],
+    answer: 2,
+    explain: "Your notes: USCP has full arrest authority in primary jurisdiction and in the EJZ while in performance of official duties, including felony PC in/out of presence, PC misdemeanors in/out of presence, and misdemeanors in presence."
+  },
+  {
+    q: "A suspect commits a crime within USCP jurisdiction then flees outside jurisdiction. You immediately pursue and stop them outside the boundary. Which authority in your notes most directly supports making the arrest based on fresh pursuit?",
+    choices: [
+      "D.C. Code 23-581",
+      "40 U.S.C. 5102(c)",
+      "Directive 107.02",
+      "Weingarten rights"
+    ],
+    answer: 0,
+    explain: "Your notes: D.C. Code 23-581 defines authority to arrest a violator who committed a crime within USCP jurisdiction but fled outside, provided apprehension is the direct result of fresh pursuit."
+  },
+  {
+    q: "You are on official duty within D.C. but outside the EJZ. You receive information of a crime of violence that occurred on Capitol grounds earlier, and the suspect is located in another part of the city. Which statement best matches your notes for authority outside EJZ while on official duty?",
+    choices: [
+      "You may arrest anywhere in D.C. for any felony regardless of connection to Capitol grounds",
+      "You may arrest within D.C. for a crime of violence that occurred on Capitol grounds, or a crime of violence committed in your presence, or to prevent imminent loss of life/injury",
+      "You have no arrest authority outside the EJZ under any circumstances",
+      "You may arrest only for bench warrants issued in D.C."
+    ],
+    answer: 1,
+    explain: "Your notes: Title 2 USC 1966 covers officers while on official duty outside of the EJZ with limited authority (crime of violence tied to Capitol grounds, crime of violence in presence, or to prevent imminent loss of life/injury)."
+  },
+  {
+    q: "Scenario: A Member of Congress arrives at a building entrance carrying a handgun. The Member says, “It’s unloaded and wrapped.” Under your notes for 107.02, what is the best action set?",
+    choices: [
+      "Deny entry because no one may enter armed under any circumstances",
+      "Allow entry; notify a supervisor and escort the Member to destination; verify conditions (unloaded/securely wrapped)",
+      "Require an administrative search, then issue a daily LE credential",
+      "Require storage in a lock box because the Member is off duty"
+    ],
+    answer: 1,
+    explain: "Your notes: Members may carry into Capitol Buildings if unloaded and securely wrapped; in all instances notify a supervisor and escort to destination."
+  },
+  {
+    q: "A staffer arrives with a firearm and says it’s for their Member. They have it unloaded and wrapped, but there was no prior notification. Per your notes, what’s the best answer?",
+    choices: [
+      "Staff may carry at any time if unloaded/wrapped; no notification needed",
+      "Staff may carry only if prior notification was made; still notify supervisor and escort if allowed",
+      "Staff can enter armed if they show any federal ID",
+      "Staff must always store in lock box even with prior notification"
+    ],
+    answer: 1,
+    explain: "Your notes: Staff may carry a firearm into Capitol Buildings for their Member provided prior notification was made and it is unloaded and securely wrapped; notify supervisor and escort."
+  },
+  {
+    q: "A sworn LEO from an outside agency arrives alone, off duty, with family to sightsee, carrying a firearm. There is no prior notification. Based on your notes, what is the correct process?",
+    choices: [
+      "No entry is allowed for off-duty LEOs on grounds—deny immediately with no supervisor contact",
+      "Verify credentials through SES, arrange escort to secure weapon in lock box (Weapons Locker Logbook), conduct administrative search, then follow entry procedures",
+      "Issue an annual hard LE pass on the spot, no search required",
+      "Allow entry armed as long as they promise not to unholster"
+    ],
+    answer: 1,
+    explain: "Your notes: LEOs without prior notification (alone/family/sightseeing) require credential verification through SES, escort to secure weapon in lock box, admin search, then normal entry procedures."
+  },
+  {
+    q: "Protection detail arrives with a principal and agents. There WAS prior notification. Under your notes, what is the best statement about screening and credentials?",
+    choices: [
+      "All must submit to administrative search and weapons must be locked up",
+      "Verify credentials; issue daily/weekly LE credential; no administrative search required for armed agents on duty with official business and escort",
+      "No credential verification is needed because the principal is a VIP",
+      "Agents may enter without escort if they are federal"
+    ],
+    answer: 1,
+    explain: "Your notes: With prior notification for protection details, credentials verified; daily/weekly LE credential issued; no admin search required."
+  },
+  {
+    q: "A foreign security agent arrives with a protective detail. Under your notes, which statement best matches the rule set?",
+    choices: [
+      "Foreign agents are never permitted into any Capitol Building under any circumstances",
+      "USS may have two armed foreign agents; DOS/DOD may have one; USSS/DOS/DSS must stay with foreign agent; requires authorization of House or Senate SAA with prior notification",
+      "Foreign agents can enter with any number of weapons if the principal is present",
+      "Only MPD can authorize foreign protective agents"
+    ],
+    answer: 1,
+    explain: "Your notes list specific limits and escort/authorization requirements for armed foreign security agents."
+  },
+  {
+    q: "You’re working a building post. A person claims they are a sworn LEO and wants to enter armed on “official business,” but you have no prior notification and their credentials look off. Based on your notes, what is the best next step?",
+    choices: [
+      "Let them enter and sort it out later",
+      "Refuse entry and immediately arrest for impersonation without any verification",
+      "Contact SES (or Watch Commander after hours) to verify credentials and request supervisor assistance if there are questions",
+      "Ignore the issue because they are law enforcement"
+    ],
+    answer: 2,
+    explain: "Your notes: Always verify credentials (SES database; Watch Commander after hours). If questions about admittance of any LEO, contact a supervisor."
+  },
+  {
+    q: "You are told an outside LEO has an ANNUAL hard LE credential (prox card) and is armed. Based on your notes, what is true about hard LE credentials?",
+    choices: [
+      "All hard LE credentials require an escort and a daily LE credential each time",
+      "Hard LE credentials are permanent photo credentials issued via SES application and approved by the COP; there are types where one requires escort and one does not",
+      "Hard LE credentials are issued by MPD communications on request",
+      "Hard LE credentials are for USCP employees only"
+    ],
+    answer: 1,
+    explain: "Your notes: annual hard LE creds are prox-card IDs, application through SES, approved by COP; different types—one requires escort, one does not."
+  },
+  {
+    q: "Scenario: You arrive first on a reported robbery. The victim is shaken, points to a direction of flight, and gives a quick description. Per your notes, which is the best sequence that matches policy expectations?",
+    choices: [
+      "Wait for CIS before broadcasting anything to avoid errors",
+      "Broadcast a flash lookout as soon as possible (priority) then later a general lookout with added details; secure scene; request CSS if crime scene present",
+      "Only document the suspect description in PD-252 after the shift",
+      "Immediately do a photo lineup on your phone"
+    ],
+    answer: 1,
+    explain: "Your notes: flash lookout ASAP with key suspect/vehicle/crime/flight info; general lookout later with additional details; safeguard scene and request CSS as needed."
+  },
+  {
+    q: "A detainee is stopped based on a lookout, within 90 minutes of the offense and close to the scene. The victim can travel. What is the best show-up rule set per your notes?",
+    choices: [
+      "Transport the detainee to the station for the show-up",
+      "Transport victim/witness separately to scene of detention; conduct neutral show-up; ensure detainee cannot identify witness; multiple witnesses view separately",
+      "Have the victim stand next to the detainee and ask officers for confirmation",
+      "Change the detainee’s clothing to match the lookout for accuracy"
+    ],
+    answer: 1,
+    explain: "Your notes lay out show-up procedures: within 2 hours and proximate; neutral; no appearance changes; separate witnesses; prevent detainee from seeing witness."
+  },
+  {
+    q: "During a show-up, the witness says, “That is definitely him,” and blurts out spontaneous details. What should you do next per your notes?",
+    choices: [
+      "Continue detaining but do not arrest until you complete a photo lineup",
+      "Advise subject they are under arrest and conduct a SIA; record witness spontaneous statements verbatim",
+      "Let the subject go because it’s only a show-up",
+      "Have the witness repeat the statement until it sounds more confident"
+    ],
+    answer: 1,
+    explain: "Your notes: Positive ID -> arrest and conduct SIA; be prepared to record verbatim spontaneous exclamations."
+  },
+  {
+    q: "Two-hour rule scenario: A lookout is issued at 1:00 p.m. At 4:30 p.m., the victim calls and reports seeing the suspect again nearby. Per your notes, what is the best statement?",
+    choices: [
+      "The original lookout can always justify a stop forever",
+      "Once 2 hours expires, the original lookout may not always justify a stop; a new sighting can restart the 2-hour identification window and you may need additional lawful reasons to stop",
+      "After 2 hours, show-ups are illegal in all cases",
+      "After 2 hours, only CIS can stop anyone"
+    ],
+    answer: 1,
+    explain: "Your notes: after 2 hours, original lookout may not always establish RS; a second sighting can restart the 2-hour period; may need other violations to justify stop."
+  },
+  {
+    q: "You need a photo lineup. Under your notes, which is correct?",
+    choices: [
+      "Use 6 photos total because it’s standard everywhere",
+      "Use 9 total photos: the detainee plus 8 others of same basic description; no lineups at police facilities without specific authorization from USAO",
+      "Use any number as long as you show the detainee’s photo first",
+      "Only the Watch Commander can approve a lineup anywhere"
+    ],
+    answer: 1,
+    explain: "Your notes: 9-photo array (8 fillers + subject). No identifications/lineups at police facilities without specific USAO authorization."
+  },
+  {
+    q: "Deaf/Hard of Hearing scenario: A suspect in custody communicates only via written notes. They begin making incriminating statements and you need Miranda. Under your notes, what is the best action?",
+    choices: [
+      "Continue questioning because written notes are not an interview",
+      "Delay Miranda until a qualified interpreter is present; submit the written back-and-forth with the report including names and PINs of witnessing officers",
+      "Use another detainee to interpret to save time",
+      "Read Miranda immediately out loud and keep going"
+    ],
+    answer: 1,
+    explain: "Your notes: Miranda warnings should not be given until a qualified interpreter is present; any written communication must be submitted with each copy of the report with names/PINs of witnesses."
+  },
+  {
+    q: "You respond to a theft report. Which pair of report forms are identified in your notes for preliminary investigation documentation?",
+    choices: [
+      "CP-315 and CP-04",
+      "PD-251 (External/Mark43) and PD-252 (Internal/Mark43)",
+      "CP-534 and CP-535",
+      "CP-536 and CP-550"
+    ],
+    answer: 1,
+    explain: "Your notes: preliminary investigation includes completion of PD-251 (External/Mark43) and PD-252 (Internal/Mark43) as appropriate."
+  },
+  {
+    q: "Notebook/court scenario: A defense attorney requests your original notebook. Based on your notes, which statement is best?",
+    choices: [
+      "Notebooks can never be reviewed by defense because they are internal",
+      "Notebooks may be used in court (Jencks material); you must maintain and locate originals; outside court, provide machine copies if requested",
+      "You should rewrite notes neatly after shift and destroy the originals",
+      "Only supervisors keep notes—officers do not"
+    ],
+    answer: 1,
+    explain: "Your notes: notes may be examined by defense/judge/jury; you must maintain originals; outside court, any request should be provided as machine copies."
+  },
+  {
+    q: "WALES/NCIC hit scenario: Dispatch returns a possible warrant hit. Before you arrest, what are the three required steps in your notes?",
+    choices: [
+      "Stop, Frisk, Identify",
+      "Verify, Confirm, Locate",
+      "Run VIN, run permit, run tag",
+      "Interview, Miranda, transport"
+    ],
+    answer: 1,
+    explain: "Your notes: all WALES/NCIC hits must go through Verify, Confirm, Locate."
+  },
+  {
+    q: "You get a hit on a subject for an out-of-jurisdiction warrant. Dispatch advises the originating agency will NOT extradite. Under your notes, what is the best outcome on that warrant alone?",
+    choices: [
+      "Arrest anyway because it’s a warrant",
+      "Do not arrest on that warrant alone because confirmation includes extradition willingness",
+      "Transport to central cell block for ID",
+      "Convert it automatically to a DC bench warrant"
+    ],
+    answer: 1,
+    explain: "Your notes: confirmation is done with the originating agency and includes whether they will extradite; no arrest/seizure until confirmed."
+  },
+  {
+    q: "Traffic vs pedestrian stop: You stop a pedestrian for a suspicious contact and want to run them. Per your notes, what check is typically appropriate?",
+    choices: [
+      "Permit check because license status always matters",
+      "Name check only; license status is irrelevant for pedestrian stop",
+      "VIN check only",
+      "No checks are permitted on pedestrian stops"
+    ],
+    answer: 1,
+    explain: "Your notes: permit checks are needed for traffic stops; for pedestrian subject stop, run a name check only."
+  },
+  {
+    q: "Complaints intake scenario: A citizen calls to complain about officer discourtesy, but refuses to give their name. Per your notes, what is the correct statement?",
+    choices: [
+      "Anonymous complaints are not accepted",
+      "Anonymous complaints will be accepted for investigation",
+      "You must arrest the complainant for refusing identification",
+      "Only written complaints are accepted"
+    ],
+    answer: 1,
+    explain: "Your notes: complaints may be made in person/phone/writing; anonymous complaints (or those who wish to remain anonymous) will be accepted for investigation."
+  },
+  {
+    q: "Complaint received in person: You’re the receiving employee and the complaint is about YOU. Per your notes, what should you do?",
+    choices: [
+      "Argue your side to clear it up immediately",
+      "Avoid unnecessary confrontation/discussion and immediately defer the matter to a supervisor",
+      "Refuse to take the complaint because it’s biased",
+      "Tell them to email OPR directly and walk away"
+    ],
+    answer: 1,
+    explain: "Your notes: if complaint alleged against receiving employee, avoid unnecessary confrontation and immediately defer to a supervisor."
+  },
+  {
+    q: "OPR classification scenario: A complaint alleges a false arrest and truthfulness issues in a report. Under your notes, how is it classified and who investigates?",
+    choices: [
+      "Category II; investigated by Division Commander (Inspector)",
+      "Category I; investigated by OPR",
+      "Category II; investigated by OIG",
+      "Category I; deferred back to respondent’s permanent assignment"
+    ],
+    answer: 1,
+    explain: "Your notes: Category I includes false arrest and truthfulness/integrity violations; Category I complaints are investigated by OPR."
+  },
+  {
+    q: "Timeframes: A sworn employee receives a Category II complaint. What is the investigative timeframe in your notes?",
+    choices: [
+      "120 days",
+      "95 days",
+      "60 days",
+      "45 days"
+    ],
+    answer: 2,
+    explain: "Your notes: Sworn Category II = 60 days."
+  },
+  {
+    q: "Firearm security requirement: Prior to any administrative interview (respondent or witness), what must sworn personnel do per your notes?",
+    choices: [
+      "Read Miranda to themselves",
+      "Secure their firearm in a gun lockbox",
+      "Surrender credentials to OPR",
+      "Sign CP-04"
+    ],
+    answer: 1,
+    explain: "Your notes: sworn personnel prior to any administrative interviews will secure firearm in gun lockbox."
+  },
+  {
+    q: "Disposition definitions scenario: The investigation finds the alleged act occurred, but the employee’s actions were justified, legal, and proper. What is the disposition?",
+    choices: [
+      "Unfounded",
+      "Not Sustained",
+      "Exonerated",
+      "Dismissed"
+    ],
+    answer: 2,
+    explain: "Your notes: Exonerated = act occurred but actions justified/legal/proper."
+  },
+  {
+    q: "Command Discipline paperwork: A minor infraction is documented and adjudicated through Command Discipline. Which document number is used in your notes?",
+    choices: [
+      "CP-536",
+      "CP-534",
+      "CP-535",
+      "CP-550"
+    ],
+    answer: 1,
+    explain: "Your notes: Command Discipline uses CP-534."
+  },
+  {
+    q: "Appeal/removal scenario: A CP-534 Warning is issued. Under your notes, which statement is correct?",
+    choices: [
+      "It is permanent and cannot be appealed",
+      "It may be appealed to the Chief (or designee) within 15 days; removed after 1 year",
+      "It must be appealed only through DRB within 24 hours",
+      "It can only be appealed by bargaining unit employees"
+    ],
+    answer: 1,
+    explain: "Your notes: CP-534 (Warning) appeal to Chief/designee within 15 days; removed after 1 year."
+  },
+  {
+    q: "Department Discipline Level 1 scenario: A forfeiture up to 14 working days is proposed. Which form is used and what’s the first contest path per your notes?",
+    choices: [
+      "CP-535; contested to Assistant Chief (or designee) through Deputy Chief/Administrative Officer within 15 days",
+      "CP-534; contested to Inspector General within 30 days",
+      "CP-550; contested to OPR within 7 days",
+      "PD-252; contested to Watch Commander same day"
+    ],
+    answer: 0,
+    explain: "Your notes: Department Discipline Level 1 uses CP-535 (up to 14 working days) contested to Assistant Chief via Deputy Chief Administrative Officer within 15 days."
+  },
+  {
+    q: "DRB scenario: A sworn employee is facing Department Discipline Level 2. Per your notes, which statement about the DRB composition is correct?",
+    choices: [
+      "3-member panel: Chief, Inspector, and Sergeant",
+      "6-member panel: Presiding Officer (Inspector+), Bailiff (Sergeant, only sworn allowed armed), Captain/Lieutenant, Sergeant, and two members same rank as respondent",
+      "Only civilians sit on the DRB to ensure neutrality",
+      "DRB has no stages; decision is immediate"
+    ],
+    answer: 1,
+    explain: "Your notes provide the 6-member DRB composition and bailiff armed exception, plus 3 stages (hearing, deliberation, pronouncement)."
+  },
+  {
+    q: "Weingarten vs Garrity scenario: You are a bargaining unit employee and are told you must answer questions in an administrative investigation. What pairing is most accurate per your notes?",
+    choices: [
+      "Weingarten = compelled answers; Garrity = union rep",
+      "Weingarten = right to union representation; Garrity = compelled answers in administrative investigation",
+      "Miranda = union rep; Weingarten = right to remain silent in admin",
+      "Garrity = only applies in criminal interviews"
+    ],
+    answer: 1,
+    explain: "Your notes: Weingarten = union representation right; Garrity = compelled answers as an employee during administrative investigation."
+  },
+  {
+    q: "Use of force reporting scenario: You draw your firearm and point it at a person, they comply, no injury, no shots fired. Under your notes, what is required?",
+    choices: [
+      "No report because no injury occurred",
+      "Only a PD-251 is required",
+      "A CP-315 Use of Force Report is required for pointing a weapon at an individual",
+      "Only notify communications and clear"
+    ],
+    answer: 2,
+    explain: "Your notes: CP-315 required for withdrawal/pointing a weapon (including firearm) at an individual or animal."
+  },
+  {
+    q: "Objective articulation scenario: Which report sentence is BEST (most objective) per your notes?",
+    choices: [
+      "“He was acting shady and dangerous.”",
+      "“I believed he was going to fight because he looked suspicious.”",
+      "“I observed him turn his feet away from me, clench both fists, and repeatedly glance at my holstered firearm.”",
+      "“He seemed like the type that carries weapons.”"
+    ],
+    answer: 2,
+    explain: "Your notes emphasize objective facts: action verbs (I observed/I saw), measurable behaviors, not beliefs/labels."
+  },
+  {
+    q: "Category I vs II scenario: A complaint alleges discourtesy and improper remarks, with no force, no discrimination, no criminal statute, no integrity issues. Per your notes, this is best classified as:",
+    choices: [
+      "Category I",
+      "Category II",
+      "Automatically dismissed",
+      "Referred to OIG only"
+    ],
+    answer: 1,
+    explain: "Your notes: Category II includes courtesy, credentials issues, conduct unbecoming, improper remarks, minor policy violations."
+  },
+  {
+    q: "Investigative authority scenario: Who has primary responsibility to investigate Category II complaints per your notes?",
+    choices: [
+      "Division Commanders (Inspectors)",
+      "Inspector General only",
+      "General Counsel",
+      "Special Events Section"
+    ],
+    answer: 0,
+    explain: "Your notes: Division Commanders (Inspectors) have primary responsibility for Category II investigations."
+  },
+  {
+    q: "USCP Board question: Based on the notes you provided, which set correctly lists the members of the United States Capitol Police Board?",
+    choices: [
+      "Chief of Police, Deputy Chief, Inspector General, General Counsel",
+      "Sergeant at Arms (House), Sergeant at Arms (Senate), Architect of the Capitol, and the Chief of Police",
+      "Speaker of the House, Senate Majority Leader, Architect of the Capitol, Chief of Staff",
+      "Sergeant, Lieutenant, Captain, Inspector"
+    ],
+    answer: 1,
+    explain: "Your notes: Board consists of the House SAA, Senate SAA, Architect of the Capitol, and the Chief of Police."
+  },
+  {
+    q: "Chairmanship scenario: According to your notes, the Board chairmanship rotates between which positions and when does it change?",
+    choices: [
+      "Rotates between the Chief and IG; changes each quarter",
+      "Rotates between the two Sergeants at Arms; changes at the beginning of each year",
+      "Rotates between House and Senate Division Commanders; changes monthly",
+      "Rotates between AOC and OPR; changes after elections"
+    ],
+    answer: 1,
+    explain: "Your notes: Chairmanship rotates between the two Sergeants at Arms, changing at the beginning of each year."
+  },
+  {
+    q: "Org structure scenario: A ‘Bureau’ is described as the largest organizational element. Under your notes, which rank typically commands a Bureau and who do they report to?",
+    choices: [
+      "Lieutenant; reports to Sergeant",
+      "Deputy Chief (or Chief); reports to the Chief of Police or CAO",
+      "Sergeant; reports to Inspector General",
+      "Technician; reports to Division Commander"
+    ],
+    answer: 1,
+    explain: "Your notes: Bureau/Office is the largest element, commanded by Bureau Commander/Office Director (usually Deputy Chief or Chief) reporting to COP or CAO."
+  },
+  {
+    q: "Section vs Unit scenario: Which statement best matches your notes about a Section and a Unit?",
+    choices: [
+      "A Section is usually commanded by an Inspector; a Unit is always commanded by a Chief",
+      "A Section is a functional component of a division, usually commanded by a Lieutenant; a Unit is an independently functioning component with narrowly defined functions and may have collateral assignments",
+      "A Unit is larger than a Bureau; a Section is the entire Department",
+      "Sections exist only for civilians; Units only for sworn"
+    ],
+    answer: 1,
+    explain: "Your notes: Section is a functional component of a division, commanded by a Section Commander (usually Lieutenant). Unit is independently functioning with narrowly defined functions, often with collateral assignments."
+  },
+  {
+    q: "Executive offices scenario: Which statement best matches your notes about the Inspector General (OIG) in USCP?",
+    choices: [
+      "IG reports to the Chief of Police and investigates only traffic complaints",
+      "IG reports directly to the Capitol Police Board and has authority/responsibility to supervise Capitol Police",
+      "IG is the same as OPR and reports to the Senate Division",
+      "IG works for SES and issues LE credentials"
+    ],
+    answer: 1,
+    explain: "Your notes: Inspector General reports directly to the Capitol Police Board and heads OIG; supervises Capitol Police."
+  },
+  {
+    q: "General Counsel scenario: A commander asks who provides legal advice to operational/administrative elements and is part of the executive team. Based on your notes, the best answer is:",
+    choices: [
+      "Office of Professional Responsibility",
+      "Office of General Counsel (OGC)",
+      "Special Events Section",
+      "Crime Scene Search"
+    ],
+    answer: 1,
+    explain: "Your notes: OGC provides legal advice to operational/admin elements and is part of the executive team."
+  },
+  {
+    q: "Rank/insignia identification: You see shoulder insignia with an oak leaf. Based on your notes, what rank is it?",
+    choices: [
+      "Sergeant",
+      "Inspector",
+      "Lieutenant",
+      "Deputy Chief"
+    ],
+    answer: 1,
+    explain: "Your notes: Inspector = Oak Leaf."
+  },
+  {
+    q: "Rank/insignia identification: You see insignia with a gold bar. Based on your notes, what rank is it?",
+    choices: [
+      "Captain",
+      "Sergeant",
+      "Lieutenant",
+      "Assistant Chief"
+    ],
+    answer: 2,
+    explain: "Your notes: Lieutenant = Gold Bar."
+  },
+  {
+    q: "Rank/insignia hierarchy: Based on your notes, which sequence is correct from higher to lower?",
+    choices: [
+      "Assistant Chief → Chief → Deputy Chief → Inspector",
+      "Chief → Assistant Chief → Deputy Chief → Inspector",
+      "Inspector → Captain → Deputy Chief → Sergeant",
+      "Captain → Inspector → Deputy Chief → Assistant Chief"
+    ],
+    answer: 1,
+    explain: "Your notes: Chief (4 star) above Assistant Chief (3 star) above Deputy Chief (2 star) above Inspector (oak leaf)."
+  },
+  {
+    q: "Forms/documents scenario: A suspect in custody makes an incriminating statement and you want to continue questioning. Per your notes, what document is read and signed before questioning continues?",
+    choices: [
+      "CP-315",
+      "CP-04 (Miranda Card)",
+      "CP-550",
+      "PD-252"
+    ],
+    answer: 1,
+    explain: "Your notes: When incriminating statements are made, read rights from a Miranda Card (CP-04) and request signature before questioning continues."
+  },
+  {
+    q: "Complaint paperwork scenario: A complaint is made by phone and your supervisor is unavailable. Per your notes, what do you complete and then forward to a supervisor?",
+    choices: [
+      "CP-536 complaint report form",
+      "CP-315 use of force report",
+      "CP-534 command discipline",
+      "PD-251 external report"
+    ],
+    answer: 0,
+    explain: "Your notes: If supervisor not available, complete complaint report form (CP-536) and forward to supervisor."
+  },
+  {
+    q: "Corrective vs discipline scenario: A supervisor wants to leave an informative note (not formal discipline) that is removed after 1 year. Which form matches your notes?",
+    choices: [
+      "Personal Performance Notes (CP-550)",
+      "CP-535 Level 1",
+      "CP-534 Warning",
+      "PD-252 Supplement"
+    ],
+    answer: 0,
+    explain: "Your notes: Personal Performance Notes (CP-550) are corrective/informative/positive and removed after 1 year."
+  }
+];
+
+let state = {
+  order: [...Array(RAW_QUESTIONS.length).keys()],
+  idx: 0,
+  answered: Array(RAW_QUESTIONS.length).fill(null),
+  checked: Array(RAW_QUESTIONS.length).fill(false),
+  flagged: Array(RAW_QUESTIONS.length).fill(false),
+  shuffle: false,
+  startTime: Date.now(),
+  timerHandle: null
+};
+
+const el = (id) => document.getElementById(id);
+
+function escapeHtml(str){
+  return String(str)
+    .replaceAll('&','&amp;')
+    .replaceAll('<','&lt;')
+    .replaceAll('>','&gt;')
+    .replaceAll('"','&quot;')
+    .replaceAll("'","&#039;");
+}
+
+function applyOrder(){
+  if(state.shuffle){
+    let arr = [...Array(RAW_QUESTIONS.length).keys()];
+    for(let i=arr.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [arr[i],arr[j]]=[arr[j],arr[i]];
+    }
+    state.order = arr;
+    state.idx = 0;
+  } else {
+    state.order = [...Array(RAW_QUESTIONS.length).keys()];
+    state.idx = 0;
+  }
+}
+
+function currentQ(){
+  const realIndex = state.order[state.idx];
+  return { realIndex, data: RAW_QUESTIONS[realIndex] };
+}
+
+function computeScore(){
+  let correct=0, incorrect=0, unattempted=0;
+  for(let i=0;i<RAW_QUESTIONS.length;i++){
+    const a = state.answered[i];
+    if(a===null){ unattempted++; continue; }
+    if(a===RAW_QUESTIONS[i].answer) correct++;
+    else incorrect++;
+  }
+  return {correct, incorrect, unattempted};
+}
+
+function fmtTime(ms){
+  const s = Math.floor(ms/1000);
+  const mm = String(Math.floor(s/60)).padStart(2,'0');
+  const ss = String(s%60).padStart(2,'0');
+  return `${mm}:${ss}`;
+}
+
+function startTimer(){
+  if(state.timerHandle) clearInterval(state.timerHandle);
+  state.startTime = Date.now();
+  state.timerHandle = setInterval(()=>{
+    el('timer').textContent = fmtTime(Date.now() - state.startTime);
+  }, 250);
+}
+
+function render(){
+  el('total').textContent = RAW_QUESTIONS.length;
+  const ansCount = state.answered.filter(v=>v!==null).length;
+  el('answered').textContent = ansCount;
+
+  const checkedCount = state.checked.filter(v=>v).length;
+  el('checkedCount').textContent = checkedCount;
+
+  el('liveScore').textContent = checkedCount>0 ? `${computeScore().correct}/${RAW_QUESTIONS.length}` : '—';
+
+  el('modeLabel').textContent = state.shuffle ? 'Shuffled' : 'Sequential';
+  el('toggleModeBtn').textContent = state.shuffle ? 'Shuffle: On' : 'Shuffle: Off';
+
+  const {realIndex, data} = currentQ();
+  const saved = state.answered[realIndex];
+  const isFlagged = state.flagged[realIndex];
+
+  const choicesHtml = data.choices.map((c,i)=>{
+    const id = `q${realIndex}_c${i}`;
+    const checked = (saved===i) ? 'checked' : '';
+    return `
+      <label class="choice" for="${id}">
+        <input type="radio" name="q${realIndex}" id="${id}" value="${i}" ${checked}>
+        <div>${escapeHtml(c)}</div>
+      </label>
+    `;
+  }).join('');
+
+  const checkedFlag = state.checked[realIndex];
+  let feedbackHtml = '';
+  if(checkedFlag){
+    const userPick = state.answered[realIndex];
+    const correct = data.answer;
+    const isCorrect = (userPick===correct);
+    feedbackHtml = `
+      <div class="foot" style="display:block;">
+        <div>
+          Result: <span class="mark ${isCorrect?'good':'bad'}">${isCorrect?'Correct':'Incorrect'}</span>
+          &nbsp;|&nbsp; Correct: <span class="k">${escapeHtml(data.choices[correct])}</span>
+          ${isFlagged ? '&nbsp;|&nbsp;<span class="warn">FLAGGED</span>' : ''}
+        </div>
+        <div style="margin-top:6px;">Why: ${escapeHtml(data.explain||'')}</div>
+      </div>
+    `;
+  } else {
+    feedbackHtml = `
+      <div class="foot" style="display:block;">
+        ${isFlagged ? '<div class="warn">FLAGGED (revisit later)</div>' : '<div class="sub">Not checked yet.</div>'}
+      </div>
+    `;
+  }
+
+  el('questionCard').innerHTML = `
+    <div class="qhead">
+      <div class="qnum">Question ${state.idx+1} of ${RAW_QUESTIONS.length}</div>
+      <div class="pill">Bank ID: <span class="k">${realIndex+1}</span></div>
+    </div>
+    <div class="qtext">${escapeHtml(data.q)}</div>
+    <div class="choices">${choicesHtml}</div>
+    ${feedbackHtml}
+  `;
+
+  el('questionCard').querySelectorAll('input[type="radio"]').forEach(r=>{
+    r.addEventListener('change',(e)=>{
+      state.answered[realIndex]=parseInt(e.target.value,10);
+    });
+  });
+
+  el('nextBtn').disabled = (state.idx >= RAW_QUESTIONS.length-1);
+  el('prevBtn').disabled = (state.idx <= 0);
+  el('flagBtn').textContent = isFlagged ? 'Unflag' : 'Flag';
+}
+
+function showResults(){
+  const s = computeScore();
+  el('resultCard').style.display='block';
+  el('finalScore').textContent = `Final Score: ${s.correct} / ${RAW_QUESTIONS.length}`;
+  el('finalDetail').textContent = `Incorrect: ${s.incorrect} • Unanswered: ${s.unattempted} • Time: ${el('timer').textContent}`;
+
+  const flaggedCount = state.flagged.filter(v=>v).length;
+  el('finalNote').textContent =
+    flaggedCount>0
+      ? `You flagged ${flaggedCount} question(s). Review below shows every item with the correct answer and rationale.`
+      : `Review below shows every item with the correct answer and rationale.`;
+
+  const review = el('review');
+  review.innerHTML='';
+  for(let i=0;i<RAW_QUESTIONS.length;i++){
+    const q=RAW_QUESTIONS[i];
+    const user=state.answered[i];
+    const isCorrect=(user===q.answer);
+    const userText=(user===null)?'<span class="warn">Unanswered</span>':escapeHtml(q.choices[user]);
+    const correctText=escapeHtml(q.choices[q.answer]);
+    const flagTag = state.flagged[i] ? ' <span class="warn">(FLAGGED)</span>' : '';
+
+    const item=document.createElement('div');
+    item.className='item';
+    item.innerHTML=`
+      <h3>${i+1}) ${escapeHtml(q.q)}${flagTag}</h3>
+      <p>Your answer: ${userText} ${isCorrect?'<span class="mark good">(Correct)</span>':'<span class="mark bad">(Incorrect)</span>'}</p>
+      <p>Correct: <span class="k">${correctText}</span></p>
+      <p>Why: ${escapeHtml(q.explain||'')}</p>
+    `;
+    review.appendChild(item);
+  }
+  review.style.display='block';
+  window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
+}
+
+function resetAll(){
+  state.answered = Array(RAW_QUESTIONS.length).fill(null);
+  state.checked = Array(RAW_QUESTIONS.length).fill(false);
+  state.flagged = Array(RAW_QUESTIONS.length).fill(false);
+  state.idx = 0;
+  el('resultCard').style.display='none';
+  el('review').style.display='none';
+  startTimer();
+  render();
+}
+
+document.getElementById('toggleModeBtn').addEventListener('click', ()=>{
+  state.shuffle = !state.shuffle;
+  applyOrder();
+  // keep answers by bank index, but clear checked feedback for clarity
+  state.checked = Array(RAW_QUESTIONS.length).fill(false);
+  el('resultCard').style.display='none';
+  el('review').style.display='none';
+  render();
+});
+
+document.getElementById('nextBtn').addEventListener('click', ()=>{
+  if(state.idx<RAW_QUESTIONS.length-1){ state.idx++; render(); }
+});
+document.getElementById('prevBtn').addEventListener('click', ()=>{
+  if(state.idx>0){ state.idx--; render(); }
+});
+document.getElementById('checkBtn').addEventListener('click', ()=>{
+  const {realIndex} = currentQ();
+  if(state.answered[realIndex]===null){ alert('Pick an answer first.'); return; }
+  state.checked[realIndex]=true;
+  render();
+});
+document.getElementById('flagBtn').addEventListener('click', ()=>{
+  const {realIndex} = currentQ();
+  state.flagged[realIndex]=!state.flagged[realIndex];
+  render();
+});
+document.getElementById('resetBtn').addEventListener('click', ()=>{
+  if(confirm('Reset all answers and restart the timer?')) resetAll();
+});
+document.getElementById('submitBtn').addEventListener('click', ()=>{
+  // mark answered questions as checked
+  state.checked = state.checked.map((_,i)=> state.answered[i]!==null);
+  render();
+  showResults();
+});
+
+applyOrder();
+startTimer();
+render();
+</script>
+</body>
+</html>
